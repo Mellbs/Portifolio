@@ -34,6 +34,12 @@
                     <li><a href="#projetos">Projetos</a></li>
                     <li><a href="#certificacoes">Certificações</a></li>
                     <li><a href="#contato" class="nav-cta">Contato</a></li>
+
+                    <li class="theme-item">
+                        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ativar tema claro" title="Alternar tema">
+                            <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
+                        </button>
+                    </li>
                 </ul>
             </nav>
         </div>
@@ -278,6 +284,40 @@
         }, { rootMargin: '-40% 0px -50% 0px' });
 
         sections.forEach(section => observer.observe(section));
+
+
+        const themeButton = document.getElementById("theme-toggle");
+        const themeIcon = document.getElementById("theme-icon");
+
+        // Recupera o tema salvo ou inicia no escuro
+        let currentTheme = localStorage.getItem("theme") || "dark";
+
+        // Aplica o tema e atualiza o ícone do botão
+        function applyTheme(theme) {
+            document.documentElement.setAttribute("data-theme", theme);
+            themeIcon.classList.toggle("fa-sun", theme === "dark");
+            themeIcon.classList.toggle("fa-moon", theme === "light");
+
+            themeButton.setAttribute(
+                "aria-label",
+                theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
+            );
+            themeButton.setAttribute(
+                "title",
+                theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
+            );
+
+            localStorage.setItem("theme", theme);
+        }
+
+        // Aplica o tema salvo ao abrir a página
+        applyTheme(currentTheme);
+
+        // Alterna entre escuro e claro
+        themeButton.addEventListener("click", () => {
+            currentTheme = currentTheme === "dark" ? "light" : "dark";
+            applyTheme(currentTheme);
+        });
     </script>
 
 </body>

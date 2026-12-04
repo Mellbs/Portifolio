@@ -34,6 +34,17 @@
     --radius: 14px;
 }
 
+/* TEMA CLARO */
+[data-theme="light"] {
+    --bg: #f7f7fa;
+    --surface: #ffffff;
+    --surface-2: #eef0f5;
+    --border: rgba(25, 28, 40, 0.13);
+    --ink: #242631;
+    --ink-muted: #626879;
+    --teal: #0f766e;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -97,7 +108,7 @@ header {
     left: 0;
     width: 100%;
     padding: 18px 0;
-    background: rgba(8, 6, 14, 0.75);
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
     backdrop-filter: blur(14px);
     border-bottom: 1px solid var(--border);
     z-index: 1000;
@@ -115,7 +126,7 @@ header {
 
 .logo {
     font-family: var(--font-display);
-    color: white;
+    color: var(--ink);
     font-size: 22px;
     font-weight: 700;
     text-decoration: none;
@@ -150,8 +161,8 @@ nav a {
 
 nav a:hover,
 nav a.active {
-    color: white;
-    background: rgba(255, 255, 255, 0.08);
+    color: var(--ink);
+    background: var(--surface-2);
 }
 
 nav a.nav-cta {
@@ -197,12 +208,41 @@ nav a.nav-cta:hover {
     transform: translateY(-7px) rotate(-45deg);
 }
 
+
+/* BOTÃO DE TEMA */
+.theme-item {
+    display: flex;
+    align-items: center;
+}
+
+.theme-toggle {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 17px;
+    cursor: pointer;
+    transition: color 0.25s ease, background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.theme-toggle:hover {
+    color: white;
+    background: var(--wine);
+    border-color: var(--wine);
+    transform: rotate(12deg);
+}
+
 /* =========================================================
    MAIN / SHARED SECTION STYLES
 ========================================================= */
 main {
     flex: 1;
-    background: radial-gradient(ellipse at top, #12141d 0%, #05060a 62%);
+    background: radial-gradient(ellipse at top, var(--surface-2) 0%, var(--bg) 62%);
 }
 
 .section-header {
@@ -235,7 +275,7 @@ main {
     font-family: var(--font-display);
     font-size: 34px;
     font-weight: 700;
-    color: white;
+    color: var(--ink);
     letter-spacing: -0.01em;
 }
 
@@ -261,7 +301,7 @@ section {
     font-family: var(--font-display);
     font-size: 48px;
     line-height: 1.15;
-    color: white;
+    color: var(--ink);
     font-weight: 800;
     letter-spacing: -0.02em;
     margin: 18px 0 24px;
@@ -315,7 +355,7 @@ section {
 
 .btn-ghost {
     background: transparent;
-    color: white;
+    color: var(--ink);
     border: 1px solid var(--border);
 }
 
@@ -366,7 +406,7 @@ section {
 .skill-card h3 {
     font-family: var(--font-display);
     font-size: 18px;
-    color: white;
+    color: var(--ink);
     margin-bottom: 14px;
 }
 
@@ -417,7 +457,7 @@ section {
 .project-card h3 {
     font-family: var(--font-display);
     font-size: 20px;
-    color: white;
+    color: var(--ink);
     margin-bottom: 14px;
 }
 
@@ -452,7 +492,7 @@ section {
     gap: 8px;
     font-weight: 600;
     font-size: 15px;
-    color: white;
+    color: var(--ink);
     text-decoration: none;
     align-self: flex-start;
     padding-bottom: 2px;
@@ -502,7 +542,7 @@ section {
 .cert-card h3 {
     font-family: var(--font-display);
     font-size: 17px;
-    color: white;
+    color: var(--ink);
     margin-bottom: 18px;
     line-height: 1.4;
 }
@@ -518,7 +558,7 @@ section {
 }
 
 .cert-link:hover {
-    color: white;
+    color: var(--ink);
 }
 
 /* =========================================================
@@ -526,9 +566,9 @@ section {
 ========================================================= */
 .footer {
     width: 100%;
-    background: #06070a;
+    background: var(--bg);
     border-top: 1px solid var(--border);
-    color: white;
+    color: var(--ink);
     text-align: center;
     padding: 90px 24px 60px;
 }
@@ -566,7 +606,7 @@ section {
     border: 1px solid var(--border);
     transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
     font-size: 22px;
-    color: white;
+    color: var(--ink);
 }
 
 .icone-card:hover {
@@ -576,7 +616,7 @@ section {
 }
 
 .copyright {
-    color: #6b7080;
+    color: var(--ink-muted);
     font-size: 14px;
 }
 
@@ -589,7 +629,7 @@ section {
         top: 68px;
         left: 0;
         width: 100%;
-        background: rgba(8, 6, 14, 0.97);
+        background: var(--bg);
         border-bottom: 1px solid var(--border);
         max-height: 0;
         overflow: hidden;
@@ -613,6 +653,11 @@ section {
 
     .nav-toggle {
         display: flex;
+    }
+
+    .theme-item {
+        justify-content: flex-start;
+        padding: 8px 14px;
     }
 }
 

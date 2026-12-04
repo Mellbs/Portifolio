@@ -20,30 +20,40 @@
     <a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
     <header>
-        <div class="header-container">
-            <a href="index.html" class="logo">Mell<span class="logo-dot">.</span>dev</a>
+    <div class="header-container">
 
-            <button class="nav-toggle" id="navToggle" aria-label="Abrir menu" aria-expanded="false">
-                <span></span><span></span><span></span>
+        <a href="index.html" class="logo">
+            Mell<span class="logo-dot">.</span>dev
+        </a>
+
+        <nav id="navMenu">
+            <ul>
+                <li><a href="#sobre">Sobre mim</a></li>
+                <li><a href="#habilidades">Habilidades</a></li>
+                <li><a href="#projetos">Projetos</a></li>
+                <li><a href="#certificacoes">Certificações</a></li>
+                <li><a href="#contato" class="nav-cta">Contato</a></li>
+            </ul>
+        </nav>
+
+        <!-- BOTÕES DO CABEÇALHO -->
+        <div class="header-actions">
+
+            <button id="theme-toggle" aria-label="Ativar tema claro">
+                <i id="theme-icon" class="fa-solid fa-sun"></i>
             </button>
 
-            <nav id="navMenu">
-                <ul>
-                    <li><a href="#sobre">Sobre mim</a></li>
-                    <li><a href="#habilidades">Habilidades</a></li>
-                    <li><a href="#projetos">Projetos</a></li>
-                    <li><a href="#certificacoes">Certificações</a></li>
-                    <li><a href="#contato" class="nav-cta">Contato</a></li>
+            <button class="nav-toggle" id="navToggle"
+                aria-label="Abrir menu" aria-expanded="false">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
 
-                    <li class="theme-item">
-                        <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ativar tema claro" title="Alternar tema">
-                            <i id="theme-icon" class="fa-solid fa-sun" aria-hidden="true"></i>
-                        </button>
-                    </li>
-                </ul>
-            </nav>
         </div>
-    </header>
+
+    </div>
+</header>
 
     <main id="conteudo">
 
@@ -289,26 +299,34 @@
         const themeButton = document.getElementById("theme-toggle");
         const themeIcon = document.getElementById("theme-icon");
 
-        // Recupera o tema salvo ou inicia no escuro
         let currentTheme = localStorage.getItem("theme") || "dark";
 
-        // Aplica o tema e atualiza o ícone do botão
         function applyTheme(theme) {
+
             document.documentElement.setAttribute("data-theme", theme);
-            themeIcon.classList.toggle("fa-sun", theme === "dark");
-            themeIcon.classList.toggle("fa-moon", theme === "light");
+
+            // Troca o ícone sem utilizar emojis
+            themeIcon.className = theme === "dark"
+                ? "fa-solid fa-sun"
+                : "fa-solid fa-moon";
 
             themeButton.setAttribute(
                 "aria-label",
                 theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
             );
-            themeButton.setAttribute(
-                "title",
-                theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
-            );
 
             localStorage.setItem("theme", theme);
         }
+
+        applyTheme(currentTheme);
+
+        themeButton.addEventListener("click", () => {
+
+            currentTheme = currentTheme === "dark" ? "light" : "dark";
+
+            applyTheme(currentTheme);
+
+        });
 
         // Aplica o tema salvo ao abrir a página
         applyTheme(currentTheme);

@@ -209,6 +209,39 @@ nav a.nav-cta:hover {
 }
 
 
+/* BOTÕES DO CABEÇALHO */
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* BOTÃO SOL / LUA */
+#theme-toggle {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface);
+    color: var(--ink);
+
+    border: 1px solid var(--border);
+    border-radius: 10px;
+
+    font-size: 19px;
+    cursor: pointer;
+
+    transition: 0.3s ease;
+}
+
+#theme-toggle:hover {
+    color: var(--teal);
+    border-color: var(--teal);
+    transform: translateY(-2px);
+}
+
 /* BOTÃO DE TEMA */
 .theme-item {
     display: flex;
@@ -659,6 +692,20 @@ section {
         justify-content: flex-start;
         padding: 8px 14px;
     }
+}
+
+.header-actions {
+    flex-shrink: 0;
+    gap: 10px;
+}
+
+#theme-toggle {
+    width: 42px;
+    height: 42px;
+}
+
+.nav-toggle {
+    display: flex;
 }
 
 @media (max-width: 768px) {

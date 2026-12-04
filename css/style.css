@@ -38,11 +38,15 @@
 [data-theme="light"] {
     --bg: #f7f7fa;
     --surface: #ffffff;
-    --surface-2: #eef0f5;
-    --border: rgba(25, 28, 40, 0.13);
-    --ink: #242631;
-    --ink-muted: #626879;
-    --teal: #0f766e;
+    --surface-2: #eeeeF3;
+    --border: rgba(0, 0, 0, 0.12);
+
+    --ink: #222222;
+    --ink-muted: #666777;
+
+    --wine: #a3213f;
+    --wine-dark: #6e1229;
+    --teal: #159b8e;
 }
 
 html {
@@ -756,5 +760,74 @@ section {
         width: 52px;
         height: 52px;
         font-size: 19px;
+    }
+}
+
+/* AJUSTES DO TEMA CLARO */
+
+[data-theme="light"] body {
+    background: var(--bg);
+    color: var(--ink);
+}
+
+[data-theme="light"] header {
+    background: rgba(255, 255, 255, 0.90);
+}
+
+[data-theme="light"] .logo {
+    color: var(--ink);
+}
+
+[data-theme="light"] nav a:hover,
+[data-theme="light"] nav a.active {
+    color: var(--ink);
+    background: rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="light"] nav a.nav-cta {
+    color: #ffffff;
+}
+
+[data-theme="light"] main {
+    background: linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #f4f4f7 100%
+    );
+}
+
+[data-theme="light"] .section-title,
+[data-theme="light"] .section-header h2,
+[data-theme="light"] .skill-card h3,
+[data-theme="light"] .project-card h3,
+[data-theme="light"] .cert-card h3 {
+    color: var(--ink);
+}
+
+[data-theme="light"] .btn-ghost {
+    color: var(--ink);
+}
+
+[data-theme="light"] .project-link {
+    color: var(--ink);
+}
+
+[data-theme="light"] .footer {
+    background: #eeeeF3;
+    color: var(--ink);
+}
+
+[data-theme="light"] .icone-card {
+    color: var(--ink);
+}
+
+[data-theme="light"] .nav-toggle span {
+    background: var(--ink);
+}
+
+/* MENU MOBILE */
+@media (max-width: 860px) {
+    [data-theme="light"] nav {
+        background: rgba(255, 255, 255, 0.98);
     }
 }

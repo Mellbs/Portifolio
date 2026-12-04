@@ -302,18 +302,11 @@
         let currentTheme = localStorage.getItem("theme") || "dark";
 
         function applyTheme(theme) {
-
             document.documentElement.setAttribute("data-theme", theme);
 
-            // Troca o ícone sem utilizar emojis
             themeIcon.className = theme === "dark"
                 ? "fa-solid fa-sun"
                 : "fa-solid fa-moon";
-
-            themeButton.setAttribute(
-                "aria-label",
-                theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"
-            );
 
             localStorage.setItem("theme", theme);
         }
@@ -321,11 +314,8 @@
         applyTheme(currentTheme);
 
         themeButton.addEventListener("click", () => {
-
             currentTheme = currentTheme === "dark" ? "light" : "dark";
-
             applyTheme(currentTheme);
-
         });
 
         // Aplica o tema salvo ao abrir a página
